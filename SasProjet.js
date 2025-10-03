@@ -15,9 +15,6 @@ let abonné=prompt("")
 
 
 function PrMenu() {
-
-    console.clear();
-
   console.log("===  MUNI BIB ===");
 
   console.log("1. Gestion livres");
@@ -37,36 +34,27 @@ function PrMenu() {
 const choice = prompt("Choisissez une option : ");
 switch(PrMenE){
    
-    case "1" :{
-   
+    case "1" :{ 
     Livrs()
 }
     break
-
-    case "2":{
+ case "2":{
     
-    Gestionabonés()()
-
-    }
+    Gestionabonés()
+ }
     break
-
     case "3":{
     emprunterlivres()
-
  }
     break
     case"4":{
 retournerLivre()
-}
-    
+} 
     break
-
-
-    case"5":{
+  case"5":{
  voirlesemprunter()
         }
    break
-
    case"0":{
         
        quitter()
@@ -93,7 +81,6 @@ retournerLivre()
 
     console.log(listeTaches); 
 }
-
     break
 
     case "2":{
@@ -113,15 +100,12 @@ recherchezLivre()
  for (let livre of MenuLivre){
         console.log(livres); 
 }
-
  }   
     break
-
    case"5":{
         
        quitter()
         }
-
         return PrMenu;
     
 }
@@ -131,13 +115,21 @@ recherchezLivre()
   const titre = prompt("Entrez le titre du livre : ");
   const auteur = prompt("Entrez l'auteur du livre : ");
 
-  books.push({ titre, auteur });
+  livres.push({ titre, auteur });
   console.log(`Livre ajouté : "${titre}" de ${auteur}`);
 
   return PrMenu;
 
 }
 
+function retournerLivre() {
+  if (borrowings.length === 0) {
+    console.log("Il n'y a pas de livres empruntés.");
+  
+    return PrMenu;
+  }
+
+  }
 function ajouterabonné() {
   const name = prompt("Entrez le nom de l’abonné : ");
   abonnes.push({ name });
@@ -145,11 +137,3 @@ function ajouterabonné() {
 }
 
 
-function returnBook() {
-  if (borrowings.length === 0) {
-    console.log("Il n'y a pas de livres empruntés.");
-    waitForEnter(showMenu);
-    return PrMenu;
-  }
-
-  }
